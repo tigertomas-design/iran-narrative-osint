@@ -1,9 +1,9 @@
 {
-  "last_any_update": "2026-12-10T21:05:59Z",
+  "last_any_update": "2026-12-10T22:04:59Z",
   "tracks": {
     "iran": {
       "track": "iran",
-      "last_updated": "2026-12-09T20:01:33Z",
+      "last_updated": "2026-12-10T22:00:45Z",
       "coverage_from": "2026-01-01",
       "total_posts": 11317,
       "new_posts_today": 0,
@@ -12,7 +12,7 @@
     },
     "trump": {
       "track": "trump",
-      "last_updated": "2026-12-09T20:05:46Z",
+      "last_updated": "2026-12-10T22:04:59Z",
       "coverage_from": "2026-01-01",
       "total_posts": 0,
       "new_posts_today": 0,
@@ -21,10 +21,10 @@
     },
     "telegram": {
       "track": "telegram",
-      "last_updated": "2026-12-09T20:02:06Z",
-      "coverage_from": "2026-12-07",
-      "total_posts": 41036,
-      "new_posts": 199,
+      "last_updated": "2026-12-10T22:01:15Z",
+      "coverage_from": "2026-12-08",
+      "total_posts": 41245,
+      "new_posts": 209,
       "channels": 19,
       "errors": []
     }
