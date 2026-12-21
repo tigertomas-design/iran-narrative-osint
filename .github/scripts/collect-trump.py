@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Trump post collector.
-Primary source: twitterapi.io (supports @realDonaldTrump)
-Fallback: SocialData.tools
+Legacy TWITTERAPIO_KEY takes precedence. To use SocialData.tools,
+remove TWITTERAPIO_KEY and configure SOCIALDATA_KEY.
 Also seeds from data.js TRUMP_POSTS on first run.
 Writes to data/trump_posts.json.
 Usage: python collect-trump.py [--backfill]
@@ -33,8 +33,8 @@ def iso_from_ts(ts: int) -> str:
 
 # ── twitterapi.io (primary) ───────────────────────────────────────────────────
 
-def fetch_via_twitterapio(since_ts: int, until_ts: int) -> list:
-    """Fetch Trump tweets via twitterapi.io — works for @realDonaldTrump."""
+def fetch_via_twitterapio(since_ts: int, until_ts: int) -> list | None:
+    """Return None on permanent shutdown, distinct from a successful empty page."""
     if not TWITTERAPIO_KEY:
         log("TWITTERAPIO_KEY not set — skipping twitterapi.io")
         return []
@@ -61,6 +61,13 @@ def fetch_via_twitterapio(since_ts: int, until_ts: int) -> list:
         except requests.RequestException as e:
             log(f"twitterapi.io request error: {e}"); break
 
+        if r.status_code == 410:
+            try:
+                error = r.json()
+            except ValueError:
+                error = None
+            if isinstance(error, dict) and error.get("code") == "service_discontinued":
+                return None
         if r.status_code == 429:
             log("twitterapi.io rate limit — sleep 30s")
             time.sleep(30); continue
@@ -247,11 +254,14 @@ if len(existing_ids) == 0:
 raw_tweets = []
 if TWITTERAPIO_KEY:
     raw_tweets = fetch_via_twitterapio(since_ts, until_ts)
+    if raw_tweets is None:
+        log("twitterapi.io discontinued service. Keeping the previous snapshot. "
+            "To use SocialData, remove TWITTERAPIO_KEY and configure SOCIALDATA_KEY.")
+        sys.exit(0)  # Let the daily scan continue with the other tracks.
 elif SOCIALDATA_KEY:
     raw_tweets = fetch_via_socialdata(since_ts, until_ts)
     if not raw_tweets:
         log("SocialData returned 0 — @realDonaldTrump may not be searchable there")
-        log("Add TWITTERAPIO_KEY secret for reliable Trump collection")
 
 new_posts = []
 for raw in raw_tweets:
