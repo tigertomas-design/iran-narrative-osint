@@ -327,10 +327,9 @@ telegram_data["posts"] = telegram_labeled
 (DATA / "telegram_posts.json").write_text(json.dumps(telegram_data, ensure_ascii=False, indent=2))
 log(f"Saved: {len(iran_labeled)} Iran X + {len(telegram_labeled)} Telegram + {len(trump_data['posts'])} Trump")
 
-# Update trump meta
+# Keep the collection timestamp even when analysis runs on a previous snapshot.
 trump_data.setdefault("meta", {}).update({
     "track":        "trump",
-    "last_updated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
     "total_posts":  len(trump_data["posts"]),
 })
 
