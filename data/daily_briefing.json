@@ -1,12 +1,12 @@
 {
   "latest": {
-    "date": "2026-12-26",
-    "generated": "2026-12-26T12:35:45Z",
+    "date": "2026-12-27",
+    "generated": "2026-12-27T12:48:43Z",
     "escalation": {
       "score": 4.8,
       "trend": "stable",
       "avg_aggression": 0.0,
-      "posts_24h": 357,
+      "posts_24h": 340,
       "posts_7d": 1453,
       "langs_active": [
         "AR",
@@ -15,27 +15,9 @@
       ],
       "top_narratives": []
     },
-    "text": "שגיאה בייצור תדריך: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiQM5WPPTVqQxS9uuJZYE, path: /v1/messages, type: invalid_request_error)"
+    "text": "שגיאה בייצור תדריך: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiSFskkgLhmMVF8YQiQQy, path: /v1/messages, type: invalid_request_error)"
   },
   "history": [
-    {
-      "date": "2026-11-26",
-      "generated": "2026-11-26T16:33:11Z",
-      "escalation": {
-        "score": 4.8,
-        "trend": "stable",
-        "avg_aggression": 0.0,
-        "posts_24h": 369,
-        "posts_7d": 1487,
-        "langs_active": [
-          "AR",
-          "EN",
-          "FA"
-        ],
-        "top_narratives": []
-      },
-      "text": "שגיאה בייצור תדריך: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChRrv85V5K3Le5HMr9h2M'}"
-    },
     {
       "date": "2026-11-27",
       "generated": "2026-11-27T16:18:18Z",
@@ -569,6 +551,24 @@
         "top_narratives": []
       },
       "text": "שגיאה בייצור תדריך: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiQM5WPPTVqQxS9uuJZYE, path: /v1/messages, type: invalid_request_error)"
+    },
+    {
+      "date": "2026-12-27",
+      "generated": "2026-12-27T12:48:43Z",
+      "escalation": {
+        "score": 4.8,
+        "trend": "stable",
+        "avg_aggression": 0.0,
+        "posts_24h": 340,
+        "posts_7d": 1453,
+        "langs_active": [
+          "AR",
+          "EN",
+          "FA"
+        ],
+        "top_narratives": []
+      },
+      "text": "שגיאה בייצור תדריך: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiSFskkgLhmMVF8YQiQQy, path: /v1/messages, type: invalid_request_error)"
     }
   ]
 }
